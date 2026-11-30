@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Completing the initial communication library">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Completing the initial communication library · Nomisma Labs</title>
+  <link rel="icon" type="image/png" href="/assets/nomisma-coin.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="/" aria-label="Nomisma Labs home">
+      <img src="/assets/nomisma-coin.png" width="42" height="42" alt="">
+      <span>NOMISMA <span class="brand-light">LABS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Journal</a>
+      <a href="https://github.com/nomisma-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="article-shell">
+    <a class="back-link" href="/">← All entries</a>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Building Nomisma</p>
+        <h1>Completing the initial communication library</h1>
+        <div class="entry-meta"><time datetime="2026-11-05">5 November 2026</time><span>1 min read</span></div>
+      </header>
+      <div class="prose"><p>I've completed the initial communication-library scope in <a href="https://github.com/nomisma-labs/asio_comm">asio_comm</a>. The first WebSocket client has grown into a small set of communication services based on Boost.Asio and Boost.Beast, with OpenSSL for TLS: WebSocket, asynchronous HTTPS/HTTP/1.1 and a reusable timer.</p>
+<p>The <a href="https://github.com/nomisma-labs/asio_comm/blob/master/apps/README.md">example apps</a> now cover 20 market-data feeders and symbol providers. Their Assembly/relay composition, configuration and exchange-specific decisions remain visible, with links to the API documentation.</p>
+<p>A fresh complete build passed all 20 local tests. The <a href="https://github.com/nomisma-labs/asio_comm/blob/master/apps/conn_test_summary.md">connectivity tests</a> covers the runs of all feeders and symbol providers.</p>
+</div>
+    </article>
+    <nav class="article-navigation" aria-label="Article navigation">
+<a href="/2026-10-29/asio-comm-web-socket/" rel="prev"><span>← Previous entry</span><strong>Asio/Beast communication layer: the first WebSocket client</strong></a><a class="next-entry" href="/2026-11-06/md-capture/" rel="next"><span>Next entry →</span><strong>Market-data capture: the first application component</strong></a>    </nav>
+  </main>
+  <footer class="site-footer shell">
+    <span>Nomisma Labs <span class="footer-dot" aria-hidden="true">·</span> Building in the open.</span>
+    <a href="https://github.com/nomisma-labs">Explore the workshops <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

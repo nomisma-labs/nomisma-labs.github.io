@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Layered architecture">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Layered architecture · Nomisma Labs</title>
+  <link rel="icon" type="image/png" href="/assets/nomisma-coin.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="/" aria-label="Nomisma Labs home">
+      <img src="/assets/nomisma-coin.png" width="42" height="42" alt="">
+      <span>NOMISMA <span class="brand-light">LABS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Journal</a>
+      <a href="https://github.com/nomisma-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="article-shell">
+    <a class="back-link" href="/">← All entries</a>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Building Nomisma</p>
+        <h1>Layered architecture</h1>
+        <div class="entry-meta"><time datetime="2026-11-07">7 November 2026</time><span>2 min read</span></div>
+      </header>
+      <div class="prose"><p>Work on market-data capture has made the boundaries between Nomisma components clearer. Some responsibilities belong to individual libraries; others appear when those libraries are connected. I want a clear home for both, organized into four <a href="https://github.com/nomisma-labs/handbook/blob/master/master-plan/layers.md">layers</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Toolchain</strong></td>
+<td>Repository setup, builds, tests and packaging. Currently provided by <code>cmake_template</code>.</td>
+</tr>
+<tr>
+<td><strong>Core</strong></td>
+<td>Common definitions, Assembly/relay, configuration, logging and adapters between these libraries.</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>Communication, execution, timers and application lifecycle services; later, multithreading and simulation.</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>Operational workflows such as market-data capture, including exchange subscriptions and storage policy.</td>
+</tr>
+</tbody>
+</table>
+<p>The main reason is to make integration reusable without expanding every component's dependencies. For example, the JSON mapping for logger configuration needs both <code>json_config</code> and <code>spd_logger</code>. A core adapter can own that mapping while the logger remains usable directly from C++. Applications should be able to reuse this adapter instead of defining it again.</p>
+<p>Execution belongs in the service layer. Nodes such as <code>asio_service</code> and <code>app_terminator</code> provide facilities to applications, while core libraries remain independent of Boost.Asio. That leaves room for a simulated execution engine and scheduler alongside the live services.</p>
+<p>The toolchain supports all three code layers through development and build tools. Giving it its own name lets its implementation evolve beyond <code>cmake_template</code> without changing the architectural boundary.</p>
+</div>
+    </article>
+    <nav class="article-navigation" aria-label="Article navigation">
+<a href="/2026-11-06/md-capture/" rel="prev"><span>← Previous entry</span><strong>Market-data capture: the first application component</strong></a><a class="next-entry" href="/2026-11-08/application-config-toml-yaml-released/" rel="next"><span>Next entry →</span><strong>TOML and YAML app config frameworks are released</strong></a>    </nav>
+  </main>
+  <footer class="site-footer shell">
+    <span>Nomisma Labs <span class="footer-dot" aria-hidden="true">·</span> Building in the open.</span>
+    <a href="https://github.com/nomisma-labs">Explore the workshops <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

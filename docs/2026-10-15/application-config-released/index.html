@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="JSON app config framework released">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>JSON app config framework released · Nomisma Labs</title>
+  <link rel="icon" type="image/png" href="/assets/nomisma-coin.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="/" aria-label="Nomisma Labs home">
+      <img src="/assets/nomisma-coin.png" width="42" height="42" alt="">
+      <span>NOMISMA <span class="brand-light">LABS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Journal</a>
+      <a href="https://github.com/nomisma-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="article-shell">
+    <a class="back-link" href="/">← All entries</a>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Building Nomisma</p>
+        <h1>JSON app config framework released</h1>
+        <div class="entry-meta"><time datetime="2026-10-15">15 October 2026</time><span>1 min read</span></div>
+      </header>
+      <div class="prose"><p>I've released <a href="https://github.com/nomisma-labs/json_config/tree/v0.1.0">json_config v0.1.0</a>. It brings together the full workflow for assembling application configuration from shared pieces, generating ordinary JSON, and loading it into validated C++ structures.</p>
+<p>After <a href="/2026-10-08/application-config-json/">deciding to restart with JSON</a>, I spent much of my time defining <strong>jcfg</strong>, the language used to describe configuration layers. The <a href="https://github.com/nomisma-labs/json_config/blob/v0.1.0/docs/json_config/jcfg.md">language guide</a> uses examples to show how inheritance and imports work, how to replace or remove values, and how values are resolved during generation or at application startup. Making these rules clear was as important as implementing them.</p>
+<p>The implementation has four main parts:</p>
+<ul>
+<li>a Python generator;</li>
+<li>build-system integration;</li>
+<li>C++ configuration discovery and loading;</li>
+<li>JSON/C++ mapping.</li>
+</ul>
+<p>Each has its own guide in the <a href="https://github.com/nomisma-labs/json_config/blob/v0.1.0/docs/json_config/README.md">documentation</a>. Applications use C++ configuration structures, with each structure responsible for validating its own values.</p>
+<p>The examples make the workflow concrete. <a href="https://github.com/nomisma-labs/json_config/blob/v0.1.0/apps/md_capture/README.md">md_capture</a> turns the language guide's configuration into a runnable example. The <a href="https://github.com/nomisma-labs/json_config/blob/v0.1.0/apps/config_workflow_example/README.md">configuration workflow example</a> covers generation, loading, testing and installation. Tests also check that another project can consume the library from source or as an installed package.</p>
+<p>This is the first release, with room for refinements as I use it in applications. Configuration remains independent of Assembly and the logger, so projects can choose the components they need. The <a href="https://github.com/nomisma-labs/toml_config">TOML implementation</a> remains an option based on the same design.</p>
+</div>
+    </article>
+    <nav class="article-navigation" aria-label="Article navigation">
+<a href="/2026-10-12/assembly-relay-complete/" rel="prev"><span>← Previous entry</span><strong>Assembly/Relay: completing the framework</strong></a><a class="next-entry" href="/"><span>Back to the journal ↑</span><strong>The story so far</strong></a>    </nav>
+  </main>
+  <footer class="site-footer shell">
+    <span>Nomisma Labs <span class="footer-dot" aria-hidden="true">·</span> Building in the open.</span>
+    <a href="https://github.com/nomisma-labs">Explore the workshops <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

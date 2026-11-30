@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Assembly/Relay: completing the framework">
+  <meta name="theme-color" content="#f6f3ec">
+  <title>Assembly/Relay: completing the framework · Nomisma Labs</title>
+  <link rel="icon" type="image/png" href="/assets/nomisma-coin.png">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="/" aria-label="Nomisma Labs home">
+      <img src="/assets/nomisma-coin.png" width="42" height="42" alt="">
+      <span>NOMISMA <span class="brand-light">LABS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Journal</a>
+      <a href="https://github.com/nomisma-labs">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="article-shell">
+    <a class="back-link" href="/">← All entries</a>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Building Nomisma</p>
+        <h1>Assembly/Relay: completing the framework</h1>
+        <div class="entry-meta"><time datetime="2026-10-12">12 October 2026</time><span>2 min read</span></div>
+      </header>
+      <div class="prose"><p>The <a href="https://github.com/nomisma-labs/assembly">Assembly/Relay</a> framework is complete. The final improvements define how the relay handles application-wide events and exceptions during event processing.</p>
+<p><strong>Suppressing unhandled events.</strong> Some application-wide events have no final consumer. Nodes along the route may react to such an event and forward it, but none consumes it. Until now, this required a utility terminator node at the end of the pipe. An <code>assembly</code> now lists these request and response types in its custom traits, and the relay places a suppressor at the end of each route to consume them. Application handlers still take precedence and retain their usual forwarding behaviour. Regular events still need a reachable handler, so a missing route remains a compile-time error. Details are in <a href="https://github.com/nomisma-labs/assembly/blob/master/docs/assembly/event_suppression.md">event suppression</a>.</p>
+<p><strong>C++ exceptions during event processing.</strong> Exceptions provide no way to recover within the event flow. Event processing has no rollback. The effects of earlier operations remain, and unwinding the C++ stack does not reverse the logical event flow. Nodes should report expected failures without throwing. When an operation implemented by a node throws as part of its normal behaviour, the node catches the exception around that operation and turns the failure into an event or application state. <strong>An exception that still escapes is fatal.</strong> The application wraps its whole event loop in a single <code>try/catch</code>, logs the failure and calls <code>std::terminate()</code>. The relay does not impose a <code>noexcept</code> specification on handlers, so existing code remains compatible. The <a href="https://github.com/nomisma-labs/assembly/blob/master/docs/assembly/framework.md#exceptions-during-event-processing-are-meaningless">framework guide</a> describes the policy.</p>
+</div>
+    </article>
+    <nav class="article-navigation" aria-label="Article navigation">
+<a href="/2026-10-09/cpp20-modules/" rel="prev"><span>← Previous entry</span><strong>C++20 modules!</strong></a><a class="next-entry" href="/2026-10-15/application-config-released/" rel="next"><span>Next entry →</span><strong>JSON app config framework released</strong></a>    </nav>
+  </main>
+  <footer class="site-footer shell">
+    <span>Nomisma Labs <span class="footer-dot" aria-hidden="true">·</span> Building in the open.</span>
+    <a href="https://github.com/nomisma-labs">Explore the workshops <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

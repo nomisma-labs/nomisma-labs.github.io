@@ -30,7 +30,7 @@
         <div class="entry-meta"><time datetime="2026-10-05">5 October 2026</time><span>2 min read</span></div>
       </header>
       <div class="prose"><p>It might be too early to talk about distribution at the very beginning of the project. Still, the question of how to deliver the product is too important to put off because it affects many development decisions.</p>
-<p>For instance, the trading platform might be distributed as a prebuilt library with C++ headers, shared objects and API docs, perhaps packaged in the formats used by popular OS distributions. In that case, I need to think about what the API should be, which platforms to support and how to organize CI/CD for multiple builds and packages, even if I target only one platform at first. Those are questions any mature product development team should have answers to. Nomisma Labs, however, is still new.</p>
+<p>For instance, the trading platform might be distributed as a prebuilt library with C++ headers, shared objects, configs and API docs, perhaps packaged in the formats used by popular OS distributions. In that case, I need to think about what the API should be, which platforms to support and how to organize CI/CD for multiple builds and packages, even if I target only one platform at first. Those are questions any mature product development team should have answers to. Nomisma Labs, however, is still new.</p>
 <p>Here are the principles I'm following at this stage.</p>
 <ol>
 <li>
@@ -48,11 +48,13 @@
 <li>A trader with no programming experience, armed with AI.</li>
 </ul>
 <p>Other cases will be covered later or as needed.</p>
-<p>This gives me two packaging options.</p>
+<p>This gives me the packaging options.</p>
 <ol>
-<li>Source code distribution. Every component is licensed as &quot;open source&quot; or &quot;source available&quot; and is accessible via GitHub.</li>
-<li>Some components will be built as Python wheels so users can simply import the Python module.</li>
+<li><strong>Source code distribution</strong>. Every component is licensed as &quot;open source&quot; or &quot;source available&quot; and is accessible via GitHub.</li>
+<li>Some components will be built as Python wheels so users can simply import the <strong>Python module</strong>.</li>
+<li><em>Future packaging options</em>.</li>
 </ol>
+<p><img src="/2026-10-05/packaging/diagram-1.svg" alt="Solid boxes show the two options planned for Nomisma Labs: a Git repo and a Python module. Dashed boxes show alternatives: Tarball, Conan and .deb/.rpm."></p>
 <p>All supporting build and packaging tooling will be part of the <a href="https://github.com/nomisma-labs/cmake_template">cmake_template</a> toolchain.</p>
 </div>
     </article>

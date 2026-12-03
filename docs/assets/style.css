@@ -66,6 +66,7 @@ img { max-width: 100%; height: auto; }
 .prose pre code { padding: 0; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose th, .prose td { border: 1px solid var(--line); padding: 8px 12px; }
+.prose td:first-child { overflow-wrap: normal; }
 .article-navigation { display: flex; justify-content: space-between; gap: 32px; border-top: 1px solid var(--line); padding-top: 28px; margin-top: 50px; }
 .article-navigation a { flex: 1; max-width: 48%; }
 .article-navigation span { display: block; margin-bottom: 8px; font-size: 11px; color: var(--muted); }

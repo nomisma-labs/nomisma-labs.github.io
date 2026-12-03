@@ -29,7 +29,7 @@
         <h1>Layered architecture</h1>
         <div class="entry-meta"><time datetime="2026-11-07">7 November 2026</time><span>2 min read</span></div>
       </header>
-      <div class="prose"><p>Work on market-data capture has made the boundaries between Nomisma components clearer. Some responsibilities belong to individual libraries; others appear when those libraries are connected. I want a clear home for both, organized into four <a href="https://github.com/nomisma-labs/handbook/blob/master/master-plan/layers.md">layers</a>:</p>
+      <div class="prose"><p>Work on market-data capture has made the boundaries between Nomisma components clearer. Some responsibilities belong to individual libraries; others appear when those libraries are connected. I want a clear home for both, organized into five <a href="https://github.com/nomisma-labs/handbook/blob/master/master-plan/layers.md">layers</a>:</p>
 <table>
 <thead>
 <tr>
@@ -47,17 +47,21 @@
 <td>Common definitions, Assembly/relay, configuration, logging and adapters between these libraries.</td>
 </tr>
 <tr>
-<td><strong>Service</strong></td>
-<td>Communication, execution, timers and application lifecycle services; later, multithreading and simulation.</td>
+<td><strong>Component</strong></td>
+<td>Communication, execution, timers and application lifecycle control; later, multithreading and simulation.</td>
 </tr>
 <tr>
 <td><strong>Application</strong></td>
 <td>Operational workflows such as market-data capture, including exchange subscriptions and storage policy.</td>
 </tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>Applications running in infrastructure and providing a service through an API. For example, a market-data backend could supply recordings to a replay frontend.</td>
+</tr>
 </tbody>
 </table>
 <p>The main reason is to make integration reusable without expanding every component's dependencies. For example, the JSON mapping for logger configuration needs both <code>json_config</code> and <code>spd_logger</code>. A core adapter can own that mapping while the logger remains usable directly from C++. Applications should be able to reuse this adapter instead of defining it again.</p>
-<p>Execution belongs in the service layer. Nodes such as <code>asio_service</code> and <code>app_terminator</code> provide facilities to applications, while core libraries remain independent of Boost.Asio. That leaves room for a simulated execution engine and scheduler alongside the live services.</p>
+<p>Execution belongs in the component layer. Nodes such as <code>asio_service</code> and <code>app_terminator</code> provide facilities to applications, while core libraries remain independent of Boost.Asio. That leaves room for a simulated execution engine and scheduler alongside the live components.</p>
 <p>The toolchain supports all three code layers through development and build tools. Giving it its own name lets its implementation evolve beyond <code>cmake_template</code> without changing the architectural boundary.</p>
 </div>
     </article>
